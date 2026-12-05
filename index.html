@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn tập Thủy lực – Trắc nghiệm</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#E9F0F3;--card:#fff;--ink:#0F2A36;--mute:#546F7D;--line:#C6D6DD;--ac:#0A6C8B;--acink:#fff;--ok:#17794F;--okbg:#DDF3E8;--no:#B3392B;--nobg:#FBE3DF;--chip:#D9E6EB;--fill:#C4E2EE;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1A21;--card:#13262F;--ink:#E3EEF2;--mute:#8FA7B3;--line:#244150;--ac:#5CC0DE;--acink:#06222C;--ok:#5FD39B;--okbg:#133A2B;--no:#FF8E7E;--nobg:#42201B;--chip:#1B3441;--fill:#1A4A5E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1A21;--card:#13262F;--ink:#E3EEF2;--mute:#8FA7B3;--line:#244150;--ac:#5CC0DE;--acink:#06222C;--ok:#5FD39B;--okbg:#133A2B;--no:#FF8E7E;--nobg:#42201B;--chip:#1B3441;--fill:#1A4A5E;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main,.home{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.1;margin:28px 0 8px;font-weight:700;letter-spacing:-.02em}
+.home>p{color:var(--mute);margin:0 0 24px;max-width:56ch}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.ch h2{font-size:17px;margin:0 0 12px;font-weight:600}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.parts button{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:linear-gradient(90deg,var(--fill) var(--w),transparent var(--w))}
+.parts b{display:block}.parts small{color:var(--mute)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.ttl{flex:1;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc{font-weight:600;color:var(--ac);white-space:nowrap}
+.ghost{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.pri{padding:10px 18px;border-radius:8px;background:var(--ac);color:var(--acink);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.qn{font-weight:700;color:var(--ac);margin-bottom:6px}.qn small{color:var(--mute);font-weight:400}
+.qt{font-size:18px;line-height:1.65;margin-bottom:12px}
+.card img{display:block;max-width:100%;margin:8px 0 16px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);transition:background .15s}
+.opt span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt div{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden}
+.opt:hover{background:var(--chip)}
+.opt.sel{border-color:var(--ac)}.opt.sel span{background:var(--ac);color:var(--acink)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right span{background:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}.opt.wrong span{background:var(--no);color:var(--bg)}
+.fb{margin:14px 0 0;font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.hint{color:var(--mute);margin:4px 0}
+.ans{padding:12px 14px;border-radius:10px;background:var(--okbg);color:var(--ok);font-weight:600}
+.exp{margin:-4px 0 2px;padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.5;border-left:3px solid var(--line);background:var(--chip);color:var(--mute)}
+.exp.ok{border-left-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.exp.no{border-left-color:var(--no);background:var(--nobg);color:var(--no)}
+.nav{display:flex;justify-content:space-between;margin:14px 0}
+.grid{display:flex;flex-wrap:wrap;gap:6px}
+.chip{width:38px;height:38px;border-radius:8px;background:var(--chip);text-align:center;font-size:14px;font-weight:600;line-height:38px;padding:0}
+.chip.ok{background:var(--ok);color:var(--bg)}.chip.no{background:var(--no);color:var(--bg)}.chip.seen{background:var(--fill)}
+.chip.cur{outline:3px solid var(--ac);outline-offset:1px}
+.rs{margin-top:20px;font-size:14px;color:var(--mute)}
+mjx-container{max-width:100%}mjx-container svg{max-width:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'none'},startup:{typeset:false}};</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" onload="window.mj&&mj()"></script>
+<style>
+.pka-header{background:#ffffff;color:#003366;border-bottom:3px solid #F37021;padding:10px 20px;font-family:"Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 6px rgba(0,51,102,0.06)}
+.pka-header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pka-header-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#003366}
+.pka-header-brand:hover .pka-header-name-vi{color:#F37021}
+.pka-header-logo-img{height:38px;width:auto;display:block;object-fit:contain}
+.pka-header-logo-fallback{display:inline-flex;align-items:center;justify-content:center;background:#003366;color:#ffffff;font-weight:700;font-size:15px;letter-spacing:0.08em;padding:6px 12px;border-radius:6px;border-left:4px solid #F37021;line-height:1.2}
+.pka-header-titles{display:flex;flex-direction:column;line-height:1.25}
+.pka-header-name-vi{font-size:14px;font-weight:700;letter-spacing:0.02em;color:#003366;transition:color .15s}
+.pka-header-name-en{font-size:11px;font-weight:600;letter-spacing:0.06em;color:#F37021}
+.pka-header-copy{font-size:12.5px;font-weight:500;color:#003366;opacity:0.85;white-space:nowrap}
+@media (max-width:599px){.pka-header{padding:8px 14px}.pka-header-copy{display:none}.pka-header-name-vi{font-size:13px}.pka-header-name-en{font-size:10px}}
+</style>
+<style>
+#pka-404-screen{position:fixed;inset:0;z-index:999999;background-color:#ffffff;overflow-y:auto;display:flex;flex-direction:column;min-height:100vh;color:#003366;font-family:"Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif}
+.pka-404-header{background:#ffffff;border-bottom:3px solid #F37021;padding:14px 24px;box-shadow:0 2px 8px rgba(0,51,102,0.06)}
+.pka-404-header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.pka-404-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#003366}
+.pka-404-logo-img{height:40px;width:auto;display:block;object-fit:contain}
+.pka-404-logo-fallback{display:inline-flex;align-items:center;justify-content:center;background:#003366;color:#ffffff;font-weight:700;font-size:16px;letter-spacing:0.08em;padding:7px 14px;border-radius:6px;border-left:4px solid #F37021;line-height:1.2}
+.pka-404-titles{display:flex;flex-direction:column;line-height:1.25}
+.pka-404-name-vi{font-size:15px;font-weight:700;letter-spacing:0.02em;color:#003366}
+.pka-404-name-en{font-size:11px;font-weight:600;letter-spacing:0.06em;color:#F37021}
+.pka-404-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+.pka-404-code{font-size:clamp(88px,18vw,150px);font-weight:700;line-height:1;letter-spacing:-0.03em;margin:0 0 12px;color:#003366}
+.pka-404-zero{color:#F37021}
+#pka-secret-4{cursor:default;user-select:none;-webkit-user-select:none}
+.pka-404-title{font-size:clamp(22px,4vw,30px);font-weight:700;color:#003366;margin:0 0 10px}
+.pka-404-desc{font-size:16px;color:#4a607a;max-width:460px;margin:0 0 28px;line-height:1.6}
+.pka-404-btn{display:inline-block;background:#003366;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 28px;border-radius:8px;border:2px solid #003366;transition:background .15s,border-color .15s}
+.pka-404-btn:hover{background:#F37021;border-color:#F37021;color:#ffffff}
+.pka-404-footer{padding:18px 20px;text-align:center;font-size:13px;color:#5a6f87;border-top:1px solid #e6edf3;background:#f8fafc}
+</style>
+</head>
+<body>
+<div id="pka-404-screen">
+  <header class="pka-404-header">
+    <div class="pka-404-header-inner">
+      <a class="pka-404-brand" href="https://phenikaa-uni.edu.vn">
+        <img class="pka-404-logo-img" src="logo-phenikaa.png" alt="Phenikaa University" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+        <span class="pka-404-logo-fallback" style="display:none">PHENIKAA</span>
+        <span class="pka-404-titles">
+          <span class="pka-404-name-vi">TRƯỜNG ĐẠI HỌC PHENIKAA</span>
+          <span class="pka-404-name-en">PHENIKAA UNIVERSITY</span>
+        </span>
+      </a>
+    </div>
+  </header>
+  <main class="pka-404-main">
+    <div class="pka-404-code"><span id="pka-secret-4">4</span><span class="pka-404-zero">0</span>4</div>
+    <h1 class="pka-404-title">Không tìm thấy trang</h1>
+    <p class="pka-404-desc">Đường dẫn bạn truy cập không tồn tại hoặc đã bị thay đổi.</p>
+    <a class="pka-404-btn" href="https://phenikaa-uni.edu.vn">Về trang chủ</a>
+  </main>
+  <footer class="pka-404-footer">© 2026 Bản quyền thuộc về Trường Đại học Phenikaa</footer>
+</div>
+<script>
+(function(){
+  var origTitle = document.title;
+  document.title = '404 Not Found - Trường Đại học Phenikaa';
+  var prevOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  var screen = document.getElementById('pka-404-screen');
+  var secret4 = document.getElementById('pka-secret-4');
+  var clicks = 0;
+  var lastClick = 0;
+  if (secret4) {
+    secret4.addEventListener('click', function () {
+      var now = Date.now();
+      if (now - lastClick > 1500) {
+        clicks = 0;
+      }
+      clicks++;
+      lastClick = now;
+      if (clicks >= 3) {
+        if (screen && screen.parentNode) {
+          screen.parentNode.removeChild(screen);
+        }
+        document.body.style.overflow = prevOverflow;
+        document.title = origTitle;
+      }
+    });
+  }
+})();
+</script>
+<header class="pka-header">
+  <div class="pka-header-inner">
+    <a class="pka-header-brand" href="https://phenikaa-uni.edu.vn" target="_blank" rel="noopener noreferrer">
+      <img class="pka-header-logo-img" src="logo-phenikaa.png" alt="Phenikaa University" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+      <span class="pka-header-logo-fallback" style="display:none">PHENIKAA</span>
+      <span class="pka-header-titles">
+        <span class="pka-header-name-vi">TRƯỜNG ĐẠI HỌC PHENIKAA</span>
+        <span class="pka-header-name-en">PHENIKAA UNIVERSITY</span>
+      </span>
+    </a>
+    <div class="pka-header-copy">© 2026 Bản quyền thuộc về Trường Đại học Phenikaa</div>
+  </div>
+</header>
+<div id="app"></div>
+<script src="data/manifest.js"></script>
+<script>
+const A=document.getElementById('app'),M=window.EXAM_MANIFEST||[];
+let S=null,cur=0,sel=[],arm=0;
+const K=(c,p)=>'tl1:'+c+'_'+p,ld=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}},
+sv=()=>{try{localStorage.setItem(S.k,JSON.stringify(S.r))}catch(e){}},
+op=q=>typeof q.a==='string',good=(q,r)=>!op(q)&&r.length===q.a.length&&q.a.every(x=>r.includes(x));
+window.mj=()=>{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([A]).catch(()=>{})};
+function home(){S=null;const n=M.reduce((s,c)=>s+c.sections.reduce((t,p)=>t+(p.count||0),0),0);
+A.innerHTML=`<div class=home><h1>Ôn tập Thủy lực</h1><p>${n} câu trắc nghiệm theo ${M.length} chương. Chọn một phần để làm bài; kết quả được lưu ngay trên trình duyệt này.</p>`+
+M.map((c,ci)=>`<section class=ch><h2>${c.partTitle}</h2><div class=parts>${c.sections.map((p,pi)=>{const d=Object.keys(ld(K(ci,pi))).length,tot=p.count||0;
+return `<button data-c=${ci} data-p=${pi} style="--w:${tot?d/tot*100:0}%"><b>${p.title}</b><small>${d} / ${tot} câu đã làm</small></button>`}).join('')}</div></section>`).join('')+'</div>';window.scrollTo(0,0)}
+function show(){const q=S.qs[cur],r=S.r[cur],done=r!==undefined,multi=!op(q)&&q.a.length>1,ks=Object.keys(S.r),
+ok=ks.filter(i=>good(S.qs[i],S.r[i])).length,tot=ks.filter(i=>!op(S.qs[i])).length;
+const o=op(q)?(done?`<div class=ans>Đáp án: ${q.a}</div>`:`<button class=pri data-act=reveal>Xem đáp án</button>`):
+q.o.map((t,i)=>{const L='ABCDEF'[i],c=done?(q.a.includes(L)?'right':r.includes(L)?'wrong':''):sel.includes(L)?'sel':'';
+const ex=done&&q.explanations&&q.explanations[i]&&q.explanations[i].trim()?`<div class="exp ${q.a.includes(L)?'ok':r.includes(L)?'no':''}">${q.explanations[i]}</div>`:'';
+return `<button class="opt ${c}" data-l=${L}><span>${L}</span><div>${t}</div></button>${ex}`}).join('')+
+(multi&&!done?`<p class=hint>Câu này có ${q.a.length} đáp án đúng.</p><button class=pri data-act=check ${sel.length?'':'disabled'}>Kiểm tra</button>`:'');
+const fb=done&&!op(q)?(good(q,r)?'<p class="fb ok">Chính xác.</p>':`<p class="fb no">Chưa đúng. Đáp án đúng: ${q.a.join(', ')}.</p>`):'';
+const g=S.qs.map((x,i)=>{const v=S.r[i],c=v===undefined?'':op(x)?'seen':good(x,v)?'ok':'no';return `<button class="chip ${c} ${i===cur?'cur':''}" data-go=${i}>${x.n}</button>`}).join('');
+A.innerHTML=`<div class=bar><button class=ghost data-act=home>← Các chương</button><div class=ttl>${S.c.partTitle} — ${S.p.title}</div><div class=sc>Đúng ${ok}/${tot}</div></div>
+<main><div class=card><div class=qn>Câu ${q.n} <small>/ ${S.qs.length}</small></div><div class=qt>${q.t}</div>${(q.i||[]).map(s=>`<img src="${s}" alt="Hình minh họa">`).join('')}<div class=opts>${o}</div>${fb}</div>
+<div class=nav><button class=ghost data-go=${cur-1} ${cur?'':'disabled'}>Câu trước</button><button class=pri data-go=${cur+1} ${cur<S.qs.length-1?'':'disabled'}>Câu sau</button></div>
+<div class=grid>${g}</div><button class="ghost rs" data-act=reset>${arm?'Bấm lần nữa để xóa kết quả':'Làm lại phần này'}</button></main>`;window.scrollTo(0,0);mj()}
+const go=i=>{cur=i;sel=[];arm=0;show()};
+function loadSec(ci,pi){const c=M[ci],p=c.sections[pi],k=K(ci,pi);
+const old=document.getElementById('q-script');if(old)old.remove();
+window.CURRENT_QUESTIONS=[];
+const sc=document.createElement('script');sc.id='q-script';sc.src=p.file;
+sc.onload=()=>{const qs=window.CURRENT_QUESTIONS||[];if(!qs.length){alert('Chưa có câu hỏi trong mục này.');return}
+S={c,p,k,qs,r:ld(k)};go(Math.max(0,S.qs.findIndex((_,i)=>S.r[i]===undefined)))};
+sc.onerror=()=>{alert('Không thể nạp file dữ liệu: '+p.file)};
+document.body.appendChild(sc)}
+A.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.c!==undefined)loadSec(+d.c,+d.p);
+else if(d.go!==undefined)go(+d.go);
+else if(d.act==='home')home();
+else if(d.l){const q=S.qs[cur];if(S.r[cur]!==undefined)return;if(q.a.length>1){sel=sel.includes(d.l)?sel.filter(x=>x!==d.l):[...sel,d.l]}else{S.r[cur]=[d.l];sv()}show()}
+else if(d.act==='check'){S.r[cur]=sel;sel=[];sv();show()}
+else if(d.act==='reveal'){S.r[cur]=[];sv();show()}
+else if(d.act==='reset'){if(!arm){arm=1}else{S.r={};sv();cur=0;sel=[];arm=0}show()}};
+document.onkeydown=e=>{if(!S||e.metaKey||e.ctrlKey||e.altKey)return;const l=e.key.toUpperCase();
+if(e.key==='ArrowRight'&&cur<S.qs.length-1)go(cur+1);else if(e.key==='ArrowLeft'&&cur>0)go(cur-1);
+else if(/^[A-F]$/.test(l)){const b=A.querySelector('.opt[data-l="'+l+'"]');b&&b.click()}};
+home();
+</script>
+</body>
+</html>
